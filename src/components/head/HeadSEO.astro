@@ -15,6 +15,7 @@ export interface Props {
 	pageDescription?: string;
 	pageKeywords?: string;
 	pageAuthor?: string;
+	pageUrl?: string;
 }
 
 // Destructure props with default values.
@@ -24,7 +25,8 @@ const {
 	pageDescription = "Astro Basico",
 	pageKeywords = "Astro Basico",
 	pageLang,
-	pageAuthor = "Adriano Enache - adrianoenache@hotmail.com"
+	pageAuthor = "Adriano Enache - adrianoenache@hotmail.com",
+	pageUrl
 } = Astro.props;
 ---
 
@@ -33,9 +35,9 @@ const {
 {pageKeywords && <meta name="keywords" content={pageKeywords} />}
 <meta name="author" content={pageAuthor} />
 
-<meta property="og:title" content={pageTitle}>
-<meta property="og:description" content={pageDescription}>
-<meta property="og:type" content={pageType}>
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={pageDescription} />
+<meta property="og:type" content={pageType} />
 <meta property="og:locale" content={pageLang} />
-<meta property="og:url" content={BASE_URL}>
+<meta property="og:url" content={pageUrl} />
 <meta property="og:site_name" content={SITE_NAME} />

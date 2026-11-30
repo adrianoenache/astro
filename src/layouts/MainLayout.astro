@@ -25,6 +25,7 @@ export interface Props {
 	pageDescription?: string; // The description of the page.
 	pageKeywords?: string; // The keywords for the page.
 	pageAuthor?: string; // The author of the page.
+	pageUrl?: string; // The URL of the page.
 	frontmatter?: PostFrontmatter; // The frontmatter of the page.
 }
 
@@ -36,6 +37,7 @@ const {
 	pageKeywords,
 	pageAuthor,
 	pageType,
+	pageUrl,
 	frontmatter,
 } = Astro.props as Props;
 
@@ -46,6 +48,7 @@ const resolvedTitle = pageTitle || frontmatter?.title;
 const resolvedDescription = pageDescription || frontmatter?.description;
 const resolvedKeywords = pageKeywords || frontmatter?.tags;
 const resolvedAuthor = pageAuthor || frontmatter?.author;
+const resolvedUrl = pageUrl || Astro.url.href;
 ---
 
 <!doctype html>
@@ -61,6 +64,7 @@ const resolvedAuthor = pageAuthor || frontmatter?.author;
 			pageDescription={resolvedDescription}
 			pageKeywords={resolvedKeywords}
 			pageAuthor={resolvedAuthor}
+			pageUrl={resolvedUrl}
 		/>
 		<HeadStyleCriticalCSS />
 		<slot name="custom-styles" />
