@@ -20,32 +20,47 @@ import "../styles/global.css";
 // Props and default values for the layout component.
 export interface Props {
 	pageLang?: string; // The language of the page, defaulting to "pt-BR".
+	pageType?: string; // The type of the page.
 	pageTitle?: string; // The title of the page.
 	pageDescription?: string; // The description of the page.
 	pageKeywords?: string; // The keywords for the page.
+	pageAuthor?: string; // The author of the page.
 	frontmatter?: PostFrontmatter; // The frontmatter of the page.
 }
 
 // Default values for the props.
 const {
-	pageLang = "pt-BR",
+	pageLang,
 	pageTitle,
 	pageDescription,
 	pageKeywords,
+	pageAuthor,
+	pageType,
 	frontmatter,
 } = Astro.props as Props;
+
+// Resolve the final values for the page metadata, using the frontmatter as fallback.
+const resolvedLang = pageLang ?? frontmatter?.lang ?? "pt-BR";
+const resolvedType = pageType ?? frontmatter?.type ?? "website";
+const resolvedTitle = pageTitle || frontmatter?.title;
+const resolvedDescription = pageDescription || frontmatter?.description;
+const resolvedKeywords = pageKeywords || frontmatter?.tags;
+const resolvedAuthor = pageAuthor || frontmatter?.author;
 ---
 
 <!doctype html>
-<html lang={pageLang}>
+<html lang={resolvedLang} prefix="og: https://ogp.me/ns#">
 	<head>
 		<HeadDefault />
 		<HeadDiscovery />
 		<HeadFavicon />
 		<HeadSEO
-			pageTitle={pageTitle || frontmatter?.title}
-			pageDescription={pageDescription || frontmatter?.description}
-			pageKeywords={pageKeywords || frontmatter?.tags}
+			pageLang={resolvedLang}
+			pageType={resolvedType}
+			pageTitle={resolvedTitle}
+			pageDescription={resolvedDescription}
+			pageKeywords={resolvedKeywords}
+			pageAuthor={resolvedAuthor}
 		/>
 		<HeadStyleCriticalCSS />
 		<slot name="custom-styles" />

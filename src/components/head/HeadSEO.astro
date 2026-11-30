@@ -1,16 +1,41 @@
 ---
+// SEO component for handling meta tags and Open Graph properties.
+
+// Environment variables for site and base URL.
+const SITE = import.meta.env.SITE;
+const BASE = import.meta.env.BASE_URL;
+const BASE_URL = SITE + BASE;
+const SITE_NAME = BASE_URL.replace(/^https?:\/\//, "");
+
+// Props for the SEO component.
 export interface Props {
+	pageLang?: string;
+	pageType?: string;
 	pageTitle?: string;
 	pageDescription?: string;
 	pageKeywords?: string;
+	pageAuthor?: string;
 }
+
+// Destructure props with default values.
 const {
+	pageType,
 	pageTitle = "Astro Basico",
 	pageDescription = "Astro Basico",
-	pageKeywords = "",
+	pageKeywords = "Astro Basico",
+	pageLang,
+	pageAuthor = "Adriano Enache - adrianoenache@hotmail.com"
 } = Astro.props;
 ---
 
 <title>{pageTitle}</title>
 <meta name="description" content={pageDescription} />
 {pageKeywords && <meta name="keywords" content={pageKeywords} />}
+<meta name="author" content={pageAuthor} />
+
+<meta property="og:title" content={pageTitle}>
+<meta property="og:description" content={pageDescription}>
+<meta property="og:type" content={pageType}>
+<meta property="og:locale" content={pageLang} />
+<meta property="og:url" content={BASE_URL}>
+<meta property="og:site_name" content={SITE_NAME} />
