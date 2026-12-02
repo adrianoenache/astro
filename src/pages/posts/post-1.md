@@ -7,6 +7,7 @@ image:
     url: 'https://docs.astro.build/assets/rose.webp'
     alt: 'Logo Astro em fundo escuro com brilho rosa.'
 tags: ["astro", "blogueirando", "aprendendo em público"]
+shareImage: sharePost.jpg
 ---
 
 ## O que eu realizei

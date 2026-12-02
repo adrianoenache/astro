@@ -26,6 +26,7 @@ const formattedDate = new Date(frontmatter.pubDate).toLocaleDateString("pt-BR");
   pageDescription={frontmatter.description}
   pageKeywords={frontmatter.tags}
   pageAuthor={frontmatter.author}
+  pageShare={frontmatter.shareImage}
 >
 	<header>
 		<Text tag="h1">{frontmatter.title}</Text>

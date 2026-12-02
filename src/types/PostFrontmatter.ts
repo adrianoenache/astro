@@ -7,6 +7,7 @@ export interface PostFrontmatter {
   author: string; // The author of the post.
   type: string; // The type of the post.
   lang: string; // The language of the post.
+  shareImage: string; // The URL of the share image.
   image: {
     url: string; // The URL of the image.
     alt: string; // The alt text for the image.
