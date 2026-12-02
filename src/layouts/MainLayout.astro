@@ -55,7 +55,6 @@ const resolvedKeywords = pageKeywords || frontmatter?.tags;
 const resolvedAuthor = pageAuthor || frontmatter?.author;
 const resolvedUrl = pageUrl || Astro.url.href;
 const resolvedShare = pageShare || frontmatter?.shareImage || shareDefault.src;
-console.log(import.meta.env)
 ---
 <!doctype html>
 <html lang={resolvedLang} prefix="og: https://ogp.me/ns#">
