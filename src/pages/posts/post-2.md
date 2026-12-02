@@ -8,6 +8,7 @@ image:
     alt: "Logo Astro em fundo escuro com arco degradê roxo."
 pubDate: 2022-07-08
 tags: ["blogueirando", "aprendendo em público", "sucessos"]
+shareImage: sharePost.jpg
 ---
 Após uma primeira semana de sucesso aprendendo Astro, eu decidi tentar um pouco mais. Eu escrevi e importei um pequeno componente da memória!
 

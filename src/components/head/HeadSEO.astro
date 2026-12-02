@@ -1,9 +1,28 @@
 ---
 // SEO component for handling meta tags and Open Graph properties.
 
+// Import the default share image.
+import shareDefault from "../../assets/head/share/shareDefault.jpg";
+
 // Environment variables for site and base URL.
 const SITE = import.meta.env.SITE;
 const SITE_NAME = "Astro Basico";
+
+// Glob import for share images.
+const shareImages = import.meta.glob(
+	"../../assets/head/share/*.{jpg,jpeg,png,webp}",
+	{
+		eager: true,
+	},
+);
+
+// Map the imported share images to a simpler object for easy access.
+const imageMap = Object.fromEntries(
+	Object.entries(shareImages).map(([path, image]: [string, any]) => [
+		path.split("/").pop(),
+		image,
+	]),
+);
 
 // Props for the SEO component.
 export interface Props {
@@ -26,8 +45,17 @@ const {
 	pageLang,
 	pageAuthor = "Adriano Enache - adrianoenache@hotmail.com",
 	pageUrl,
-	pageShare
+	pageShare,
 } = Astro.props;
+
+// Resolve the final share image URL, using the default if necessary.
+const resolvedShareImage =
+	pageShare && imageMap[pageShare]?.default?.src
+		? imageMap[pageShare].default.src
+		: shareDefault.src;
+
+// Resolve the final share image URL.
+const resolvedShareImageUrl = new URL(resolvedShareImage, SITE).href;
 ---
 
 <title>{pageTitle}</title>
@@ -42,7 +70,7 @@ const {
 <meta property="og:url" content={pageUrl} />
 {pageShare && (
 	<>
-		<meta property="og:image" content={SITE+ pageShare} />
+		<meta property="og:image" content={resolvedShareImageUrl} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
 	</>
