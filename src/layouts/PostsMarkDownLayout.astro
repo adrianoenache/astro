@@ -20,9 +20,13 @@ const formattedDate = new Date(frontmatter.pubDate).toLocaleDateString("pt-BR");
 ---
 
 <MainLayout
+	pageLang={frontmatter.lang}
+	pageType={frontmatter.type}
 	pageTitle={frontmatter.title}
 	pageDescription={frontmatter.description}
 	pageKeywords={frontmatter.tags}
+	pageAuthor={frontmatter.author}
+	pageShare={frontmatter.shareImage}
 >
 	<header>
 		<Text tag="h1">{frontmatter.title}</Text>
