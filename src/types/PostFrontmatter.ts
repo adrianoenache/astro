@@ -3,7 +3,7 @@ export interface PostFrontmatter {
   title: string; // The title of the post.
   description: string; // The description of the post.
   pubDate: string; // The publication date of the post.
-  tags: string; // The tags associated with the post.
+  tags: string[]; // The tags associated with the post.
   author: string; // The author of the post.
   type: string; // The type of the post.
   lang: string; // The language of the post.
